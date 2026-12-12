@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import { Award, BadgeCheck, Calendar, ShieldCheck, Trophy, Rocket, Zap, Server, Layers } from 'lucide-react';
+import ScrollReveal from './common/ScrollReveal';
 
 const certifications = [
   {
@@ -68,21 +69,23 @@ const CertificationsSection = () => {
   return (
     <section
       id="certifications"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 bg-white border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
     >
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
-        <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
-          Certifications &amp; Achievements
-        </span>
+      <ScrollReveal direction="right">
+        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+          <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
+            Certifications &amp; Achievements
+          </span>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
-          Certifications &amp; <span className="text-emerald-600">Achievements</span>
-        </h2>
-        <p className="text-gray-600 text-sm sm:text-base">
-          Recognized technical milestones, validated skill credentials, and measurable engineering impact.
-        </p>
-      </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
+            Certifications &amp; <span className="text-emerald-600">Achievements</span>
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base">
+            Recognized technical milestones, validated skill credentials, and measurable engineering impact.
+          </p>
+        </div>
+      </ScrollReveal>
 
       {/* 2-Column Modern Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -103,10 +106,10 @@ const CertificationsSection = () => {
 
           <div className="space-y-4">
             {certifications.map((cert, idx) => (
-              <div
-                key={idx}
-                className="p-5 sm:p-6 rounded-xl border border-gray-200 bg-gray-50/50 hover:bg-white hover:border-emerald-400 transition-all duration-200 shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
-              >
+              <ScrollReveal key={idx} direction="left" delay={idx * 70}>
+                <div
+                  className="p-5 sm:p-6 rounded-xl border border-gray-200 bg-gray-50/50 hover:bg-white hover:border-emerald-400 transition-all duration-200 shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
+                >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
                     {cert.type}
@@ -130,6 +133,7 @@ const CertificationsSection = () => {
                   {cert.description}
                 </p>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -152,10 +156,10 @@ const CertificationsSection = () => {
             {achievements.map((ach, idx) => {
               const Icon = ach.icon;
               return (
-                <div
-                  key={idx}
-                  className="p-5 sm:p-6 rounded-xl border border-gray-200 bg-white hover:border-emerald-400 transition-all duration-200 flex items-start gap-4 shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
-                >
+                <ScrollReveal key={idx} direction="right" delay={idx * 70}>
+                  <div
+                    className="p-5 sm:p-6 rounded-xl border border-gray-200 bg-white hover:border-emerald-400 transition-all duration-200 flex items-start gap-4 shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
+                  >
                   <div className="w-11 h-11 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
@@ -175,6 +179,7 @@ const CertificationsSection = () => {
                     </p>
                   </div>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>

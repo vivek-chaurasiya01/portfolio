@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import { Calendar, ExternalLink, MapPin, Award, BookOpen } from 'lucide-react';
+import ScrollReveal from './common/ScrollReveal';
 
 const EducationSection = () => {
   const educationRows = [
@@ -90,31 +91,37 @@ const EducationSection = () => {
   return (
     <section
       id="education"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 bg-white border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
     >
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
-        <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
-          Education
-        </span>
+      <ScrollReveal direction="left">
+        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+          <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
+            Education
+          </span>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
-          Academic <span className="text-emerald-600">Background</span>
-        </h2>
-        <p className="text-gray-600 text-sm sm:text-base">
-          Formal engineering degrees and technical qualifications in Information Technology &amp; Computer Science.
-        </p>
-      </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
+            Academic <span className="text-emerald-600">Background</span>
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base">
+            Formal engineering degrees and technical qualifications in Information Technology &amp; Computer Science.
+          </p>
+        </div>
+      </ScrollReveal>
 
       {/* Alternating Horizontal Rows */}
       <div className="space-y-6">
         {educationRows.map((edu, idx) => {
           const isImageRight = edu.imagePosition === "right";
           return (
-            <div
+            <ScrollReveal
               key={idx}
-              className="rounded-xl border border-gray-200/80 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:border-emerald-400 hover:shadow-[0_12px_32px_rgba(5,150,105,0.12)] overflow-hidden transition-all duration-200"
+              direction={isImageRight ? 'right' : 'left'}
+              delay={60}
             >
+              <div
+                className="rounded-xl border border-gray-200/80 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:border-emerald-400 hover:shadow-[0_12px_32px_rgba(5,150,105,0.12)] overflow-hidden transition-all duration-200"
+              >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 
                 {/* Campus Image */}
@@ -224,6 +231,7 @@ const EducationSection = () => {
 
               </div>
             </div>
+            </ScrollReveal>
           );
         })}
       </div>

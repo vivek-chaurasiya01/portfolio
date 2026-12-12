@@ -2,19 +2,22 @@ import './globals.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import BackgroundGlow from '../components/common/BackgroundGlow';
-import SpiderWebEcosystem from '../components/SpiderWebEcosystem';
 import ToastProvider from '../components/ToastProvider';
 
 export const metadata = {
-  title: "Vivek Chaurasiya | MERN Stack Developer Portfolio",
-  description: "Personal portfolio of Vivek Chaurasiya - Dedicated MERN Stack Developer with 1.5+ years of experience building high-scale web applications at Digicoders Private Limited.",
+  title: "Vivek Chaurasiya | MERN Stack Developer",
+  description:
+    "Official portfolio of Vivek Chaurasiya, MERN Stack Developer.",
   keywords: ["Vivek Chaurasiya", "MERN Stack Developer", "React Developer", "Node.js Developer", "Full Stack Engineer", "Portfolio"],
   authors: [{ name: "Vivek Chaurasiya" }],
   openGraph: {
-    title: "Vivek Chaurasiya | MERN Stack Developer Portfolio",
-    description: "Explore 12 key sections: Flagship Projects, Experience, Skills, Certifications, and Services.",
+    title: "Vivek Chaurasiya | MERN Stack Developer",
+    description: "Official portfolio of Vivek Chaurasiya, MERN Stack Developer.",
     type: "website",
-  }
+  },
+  verification: {
+    google: "zeZ66kVReUv3Gy2wd4XDPH9yd2QD5ylwMDzD1v1b_yI",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -30,9 +33,8 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-screen bg-white text-gray-900 selection:bg-emerald-600 selection:text-white overflow-x-hidden font-sans relative flex flex-col justify-between">
         <BackgroundGlow />
-        <SpiderWebEcosystem />
         <Navbar />
-        <main className="relative z-10 flex-1 pt-20 sm:pt-24">
+        <main className="relative z-10 flex-1 pt-20 sm:pt-24 overflow-x-hidden">
           {children}
         </main>
         <Footer />

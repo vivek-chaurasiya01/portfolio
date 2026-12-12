@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { LinkedinIcon } from './common/TechIcons';
 import { toast } from 'react-toastify';
+import ScrollReveal from './common/ScrollReveal';
 
 const ContactSection = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -28,7 +29,7 @@ const ContactSection = () => {
   });
 
   const emailAddress = "vivekchaurasiya.dev@gmail.com";
-  const phoneNumber = "+91 88876 54321";
+  const phoneNumber = "+91 7068767516";
 
   const handleCopy = (type) => {
     if (type === 'email') {
@@ -65,27 +66,29 @@ const ContactSection = () => {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 bg-white border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
     >
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
-        <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
-          Contact Me
-        </span>
+      <ScrollReveal direction="left">
+        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+          <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
+            Contact Me
+          </span>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
-          Get in <span className="text-emerald-600">Touch</span>
-        </h2>
-        <p className="text-gray-600 text-sm sm:text-base">
-          Available for full-time engineering roles, high-impact freelance projects, and technical consulting.
-        </p>
-      </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
+            Get in <span className="text-emerald-600">Touch</span>
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base">
+            Available for full-time engineering roles, high-impact freelance projects, and technical consulting.
+          </p>
+        </div>
+      </ScrollReveal>
 
       {/* 2-Column Grid: Direct Info Left, Modern Form Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         
         {/* Left Column: Direct Contact Channels */}
-        <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
+        <ScrollReveal direction="left" className="lg:col-span-5 flex flex-col justify-between space-y-4">
           <div className="space-y-3.5">
             
             {/* Email Card */}
@@ -185,10 +188,10 @@ const ContactSection = () => {
               <strong className="font-bold text-emerald-900">Available Now:</strong> Full-Time Remote / Hybrid Roles &amp; Freelance Projects. Avg. response time &lt; 24h.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Right Column: Modern Contact Form */}
-        <div className="lg:col-span-7">
+        <ScrollReveal direction="right" delay={80} className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
             className="h-full p-6 sm:p-8 rounded-xl border border-gray-200 bg-white flex flex-col justify-between gap-5 shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_32px_rgba(5,150,105,0.12)] transition-shadow duration-200"
@@ -312,7 +315,7 @@ const ContactSection = () => {
               </button>
             </div>
           </form>
-        </div>
+        </ScrollReveal>
 
       </div>
     </section>

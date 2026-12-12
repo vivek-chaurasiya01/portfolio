@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { GithubIcon } from './common/TechIcons';
 import { toast } from 'react-toastify';
+import ScrollReveal from './common/ScrollReveal';
 
 const categories = ["All", "Website", "Software", "App"];
 
@@ -91,47 +92,56 @@ const RecentWorkSection = () => {
   };
 
   return (
-    <section id="projects" className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 lg:py-16 bg-white border-t border-gray-100">
+    <section id="projects" className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 lg:py-16 border-t border-gray-100">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
-            Featured Projects
-          </span>
+        <ScrollReveal direction="right">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
+              Featured Projects
+            </span>
 
-          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight mb-2">
-            Featured <span className="text-emerald-600">Projects</span>
-          </h2>
-          <p className="text-gray-600 text-sm sm:text-base">
-            Production applications engineered with clean code architecture, live deployment links, and accessible source code repositories.
-          </p>
-        </div>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight mb-2">
+              Featured <span className="text-emerald-600">Projects</span>
+            </h2>
+            <p className="text-gray-600 text-sm sm:text-base">
+              Production applications engineered with clean code architecture, live deployment links, and accessible source code repositories.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Filter Tabs: All, Website, Software, App */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-md text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                activeCategory === cat
-                  ? "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20"
-                  : "bg-gray-50 text-gray-700 border-gray-200 hover:border-emerald-400 hover:text-emerald-700 hover:bg-white shadow-sm"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+        <ScrollReveal direction="left" delay={60}>
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`px-5 py-2 rounded-md text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+                  activeCategory === cat
+                    ? "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20"
+                    : "bg-gray-50 text-gray-700 border-gray-200 hover:border-emerald-400 hover:text-emerald-700 hover:bg-white shadow-sm"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </ScrollReveal>
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((proj) => (
-            <div
-              key={proj.id}
-              className="rounded-lg border border-gray-200 hover:border-emerald-400 bg-white overflow-hidden flex flex-col justify-between transition-all duration-300 group shadow-[0_8px_25px_rgba(15,23,42,0.08)] hover:shadow-[0_16px_36px_rgba(5,150,105,0.16)] hover:-translate-y-1"
+          {filteredProjects.map((proj, idx) => (
+            <ScrollReveal
+              key={`${activeCategory}-${proj.id}`}
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              delay={(idx % 3) * 80}
+              className="h-full flex"
             >
+              <div
+                className="w-full rounded-lg border border-gray-200 hover:border-emerald-400 bg-white overflow-hidden flex flex-col justify-between transition-all duration-300 group shadow-[0_8px_25px_rgba(15,23,42,0.08)] hover:shadow-[0_16px_36px_rgba(5,150,105,0.16)] hover:-translate-y-1"
+              >
               <div>
                 {/* Project Image */}
                 <div className="relative h-48 w-full overflow-hidden bg-gray-100 border-b border-gray-100">
@@ -199,6 +209,7 @@ const RecentWorkSection = () => {
                 </button>
               </div>
             </div>
+            </ScrollReveal>
           ))}
         </div>
 

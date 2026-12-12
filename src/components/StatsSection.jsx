@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import { TrendingUp, Clock, FolderGit2, Code2, GitCommit, GitPullRequest, Flame, Users } from 'lucide-react';
+import ScrollReveal from './common/ScrollReveal';
 
 const stats = [
   {
@@ -60,31 +61,38 @@ const StatsSection = () => {
   return (
     <section
       id="statistics"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 bg-white border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
     >
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
-        <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
-          Achievements &amp; Statistics
-        </span>
+      <ScrollReveal direction="right">
+        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+          <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
+            Achievements &amp; Statistics
+          </span>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
-          Key Statistics &amp; <span className="text-emerald-600">Professional Impact</span>
-        </h2>
-        <p className="text-gray-600 text-sm sm:text-base">
-          Quantifiable milestones and code metrics reflecting dedication to consistent software delivery.
-        </p>
-      </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
+            Key Statistics &amp; <span className="text-emerald-600">Professional Impact</span>
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base">
+            Quantifiable milestones and code metrics reflecting dedication to consistent software delivery.
+          </p>
+        </div>
+      </ScrollReveal>
 
       {/* 4 Main Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
         {stats.map((item, idx) => {
           const Icon = item.icon;
           return (
-            <div
+            <ScrollReveal
               key={idx}
-              className="group p-6 rounded-none border border-gray-200 bg-white hover:border-emerald-500 transition-all duration-200 shadow-[0_4px_14px_rgba(15,23,42,0.06)] hover:shadow-[0_8px_24px_rgba(5,150,105,0.10)]"
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              delay={idx * 70}
+              className="h-full"
             >
+              <div
+                className="h-full group p-6 rounded-none border border-gray-200 bg-white hover:border-emerald-500 transition-all duration-200 shadow-[0_4px_14px_rgba(15,23,42,0.06)] hover:shadow-[0_8px_24px_rgba(5,150,105,0.10)]"
+              >
               <div className="flex items-center justify-between mb-4">
                 <div className="w-11 h-11 rounded-none shadow-none bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                   <Icon className="w-5 h-5" />
@@ -103,7 +111,8 @@ const StatsSection = () => {
               <p className="text-xs text-gray-500 leading-relaxed">
                 {item.sub}
               </p>
-            </div>
+              </div>
+            </ScrollReveal>
           );
         })}
       </div>
@@ -121,10 +130,15 @@ const StatsSection = () => {
           {contributions.map((c, idx) => {
             const Icon = c.icon;
             return (
-              <div
+              <ScrollReveal
                 key={idx}
-                className="p-5 rounded-none bg-gray-50/70 border border-gray-200/80 hover:bg-white hover:border-emerald-400 transition-all duration-200 shadow-[0_4px_14px_rgba(15,23,42,0.06)] hover:shadow-[0_8px_24px_rgba(5,150,105,0.10)]"
+                direction={idx % 2 === 0 ? 'right' : 'left'}
+                delay={idx * 70}
+                className="h-full"
               >
+                <div
+                  className="h-full p-5 rounded-none bg-gray-50/70 border border-gray-200/80 hover:bg-white hover:border-emerald-400 transition-all duration-200 shadow-[0_4px_14px_rgba(15,23,42,0.06)] hover:shadow-[0_8px_24px_rgba(5,150,105,0.10)]"
+                >
                 <div className="flex items-center gap-2.5 mb-2.5">
                   <div className="w-8 h-8 rounded-none shadow-none bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
@@ -139,7 +153,8 @@ const StatsSection = () => {
                 <p className="text-xs text-gray-600 leading-relaxed">
                   {c.desc}
                 </p>
-              </div>
+                </div>
+              </ScrollReveal>
             );
           })}
         </div>

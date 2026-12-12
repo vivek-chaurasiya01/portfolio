@@ -52,9 +52,10 @@ const Hero = () => {
     <section 
       id="home" 
       ref={heroRef} 
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-24 pb-10 sm:pb-14 lg:pb-16 bg-white"
+      className="scroll-mt-24 relative z-10 w-full bg-gradient-to-b from-white via-white to-emerald-50/35 border-b border-gray-200/90 shadow-[0_12px_32px_-4px_rgba(15,23,42,0.08)]"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
         {/* LEFT COLUMN: Hero Typography, CTAs, Socials */}
         <div className="hero-left-anim lg:col-span-7 flex flex-col items-start text-left">
@@ -181,15 +182,16 @@ const Hero = () => {
 
         {/* RIGHT COLUMN: Profile Photo */}
         <div className="hero-image-anim lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="max-w-[420px] w-full">
+          <div className="max-w-[420px] w-full aspect-[4/4.5] rounded-2xl overflow-hidden bg-white border border-gray-200/90 shadow-[0_14px_34px_rgba(15,23,42,0.10)] hover:border-emerald-300 hover:shadow-[0_18px_42px_rgba(5,150,105,0.14)] transition-all duration-300">
             <img
-              src="/image copy 8.png"
+              src="/563533e7-57db-4829-8fb4-cdb11255cb67.png"
               alt="Vivek Chaurasiya - MERN Stack & Flutter Developer"
-              className="w-full h-auto object-cover object-center select-none"
+              className="w-full h-full object-cover object-top select-none"
             />
           </div>
         </div>
 
+        </div>
       </div>
     </section>
   );

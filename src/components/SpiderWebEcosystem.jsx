@@ -562,7 +562,7 @@ const SpiderWebEcosystem = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-30 select-none"
+      className="fixed inset-0 pointer-events-none z-[1] select-none"
     />
   );
 };

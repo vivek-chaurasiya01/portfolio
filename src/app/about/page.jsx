@@ -7,7 +7,7 @@ import SkillsSection from '../../components/SkillsSection';
 
 export default function AboutPage() {
   return (
-    <div className="bg-white">
+    <div className="bg-transparent">
       <AboutSection />
       <ExperienceSection />
       <EducationSection />

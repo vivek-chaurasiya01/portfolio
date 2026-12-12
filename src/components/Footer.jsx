@@ -3,6 +3,7 @@ import React from 'react';
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './common/TechIcons';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa6';
+import ScrollReveal from './common/ScrollReveal';
 
 const Footer = () => {
   const scrollToSection = (e, targetId) => {
@@ -46,7 +47,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-gray-200">
           
           {/* Column 1: Brand Logo, Bio & Social Links */}
-          <div className="md:col-span-5 space-y-5 flex flex-col items-center md:items-start text-center md:text-left">
+          <ScrollReveal direction="left" className="md:col-span-5 space-y-5 flex flex-col items-center md:items-start text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start">
               <img
                 src="/logo.png"
@@ -114,10 +115,10 @@ const Footer = () => {
                 <Mail className="w-4 h-4" />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Column 2: Quick Navigation */}
-          <div className="md:col-span-3 space-y-4 text-center md:text-left">
+          <ScrollReveal direction="up" delay={60} className="md:col-span-3 space-y-4 text-center md:text-left">
             <h4 className="text-xs font-mono font-bold text-gray-900 uppercase tracking-wider">
               Quick Links
             </h4>
@@ -133,10 +134,10 @@ const Footer = () => {
                 </button>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Column 3: Direct Connect (Call Now & WhatsApp) + Location */}
-          <div className="md:col-span-4 space-y-4 text-center md:text-left">
+          <ScrollReveal direction="right" delay={120} className="md:col-span-4 space-y-4 text-center md:text-left">
             <h4 className="text-xs font-mono font-bold text-gray-900 uppercase tracking-wider">
               Direct Connect
             </h4>
@@ -185,7 +186,7 @@ const Footer = () => {
                 </div>
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
         </div>
 

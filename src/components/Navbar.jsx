@@ -101,7 +101,11 @@ const Navbar = () => {
 
   return (
     <header 
-      className="fixed top-0 inset-x-0 z-50 w-full transition-all duration-200 bg-white"
+      className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-200 bg-white/95 backdrop-blur-md rounded-b-2xl border-b border-gray-100 ${
+        scrolled
+          ? 'shadow-[0_10px_30px_rgba(15,23,42,0.10)]'
+          : 'shadow-[0_4px_20px_rgba(15,23,42,0.06)]'
+      }`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between">
         
@@ -149,7 +153,7 @@ const Navbar = () => {
           
           <button
             onClick={handleLetsTalk}
-            className="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all cursor-pointer rounded-none shadow-none"
+            className="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all cursor-pointer rounded-lg shadow-sm hover:shadow-md"
           >
             <span className="tracking-wide">Let's Talk</span>
             <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -157,10 +161,10 @@ const Navbar = () => {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`lg:hidden w-10 h-10 flex items-center justify-center transition-all cursor-pointer ${
+            className={`lg:hidden w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
               mobileMenuOpen
-                ? 'bg-emerald-600 text-white'
-                : 'bg-transparent text-gray-900 hover:text-emerald-600'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'bg-gray-50 text-gray-900 hover:text-emerald-600 border border-gray-200'
             }`}
             aria-label="Toggle Mobile Menu"
           >
@@ -179,13 +183,13 @@ const Navbar = () => {
           
           <div className="flex flex-col gap-5">
             
-            <div className="p-3.5 bg-emerald-50 border border-emerald-200 flex items-center justify-between rounded-none shadow-none">
+            <div className="p-3.5 bg-emerald-50 border border-emerald-200 flex items-center justify-between rounded-xl shadow-sm">
               <img 
                 src="/logo.png" 
                 alt="Vivek Chaurasiya" 
                 className="h-12 sm:h-14 w-auto max-w-[220px] object-contain select-none" 
               />
-              <span className="text-xs font-bold text-emerald-800 bg-white px-2 py-0.5 border border-emerald-300 rounded-none">
+              <span className="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 border border-emerald-300 rounded-md">
                 Available
               </span>
             </div>
@@ -198,7 +202,7 @@ const Navbar = () => {
                   <button
                     key={item.name}
                     onClick={(e) => scrollToSection(e, item.id)}
-                    className={`flex items-center gap-2.5 p-3 text-xs sm:text-sm font-bold transition-all rounded-none shadow-none text-left ${
+                    className={`flex items-center gap-2.5 p-3 text-xs sm:text-sm font-bold transition-all rounded-lg shadow-xs text-left ${
                       isActive
                         ? 'bg-emerald-600 text-white'
                         : 'bg-gray-50 text-gray-800 hover:bg-emerald-50 hover:text-emerald-700'
@@ -213,7 +217,7 @@ const Navbar = () => {
 
             <button
               onClick={handleLetsTalk}
-              className="w-full py-3.5 font-bold text-white bg-emerald-600 hover:bg-emerald-700 border border-emerald-700 flex items-center justify-center gap-2 text-sm rounded-none shadow-none cursor-pointer"
+              className="w-full py-3.5 font-bold text-white bg-emerald-600 hover:bg-emerald-700 border border-emerald-700 flex items-center justify-center gap-2 text-sm rounded-lg shadow-sm cursor-pointer"
             >
               <span>Let's Discuss Opportunities</span>
               <ArrowRight className="w-4 h-4" />
@@ -224,10 +228,10 @@ const Navbar = () => {
           <div className="pt-4 mt-6 border-t border-gray-200 flex flex-col gap-3">
             <div className="flex items-center justify-center gap-3">
               <a
-                href="https://github.com"
+                href="https://github.com/vivek-chaurasiya01"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:text-emerald-600 hover:border-emerald-600 rounded-none shadow-none"
+                className="w-9 h-9 border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:text-emerald-600 hover:border-emerald-600 rounded-lg shadow-xs"
               >
                 <GithubIcon className="w-4 h-4" />
               </a>
@@ -235,7 +239,7 @@ const Navbar = () => {
                 href="https://www.linkedin.com/in/vivek-chaurasiya-84919029b"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:text-[#0a66c2] hover:border-[#0a66c2] rounded-none shadow-none"
+                className="w-9 h-9 border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:text-[#0a66c2] hover:border-[#0a66c2] rounded-lg shadow-xs"
               >
                 <LinkedinIcon className="w-4 h-4" />
               </a>

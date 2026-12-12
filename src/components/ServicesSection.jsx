@@ -14,6 +14,7 @@ import {
   Send
 } from 'lucide-react';
 import { toast } from 'react-toastify';
+import ScrollReveal from './common/ScrollReveal';
 
 const services = [
   {
@@ -117,31 +118,38 @@ const ServicesSection = () => {
   return (
     <section
       id="services"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 bg-white border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
     >
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
-        <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
-          Services
-        </span>
+      <ScrollReveal direction="left">
+        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+          <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
+            Services
+          </span>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
-          Specialized <span className="text-emerald-600">Services</span> Offered
-        </h2>
-        <p className="text-gray-600 text-sm sm:text-base">
-          Professional engineering services designed to turn complex business logic into high-performing digital software.
-        </p>
-      </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
+            Specialized <span className="text-emerald-600">Services</span> Offered
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base">
+            Professional engineering services designed to turn complex business logic into high-performing digital software.
+          </p>
+        </div>
+      </ScrollReveal>
 
       {/* 5 Services Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((svc) => {
+        {services.map((svc, idx) => {
           const Icon = svc.icon;
           return (
-            <div
+            <ScrollReveal
               key={svc.id}
-              className="rounded-xl border border-gray-200 hover:border-emerald-400 bg-white p-6 flex flex-col justify-between transition-all duration-200 group shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              delay={(idx % 3) * 80}
+              className="h-full flex"
             >
+              <div
+                className="w-full rounded-xl border border-gray-200 hover:border-emerald-400 bg-white p-6 flex flex-col justify-between transition-all duration-200 group shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
+              >
               <div>
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
                   <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center font-bold group-hover:bg-emerald-600 group-hover:text-white transition-colors">
@@ -178,7 +186,8 @@ const ServicesSection = () => {
                 <span>Request Service</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </div>
+              </div>
+            </ScrollReveal>
           );
         })}
       </div>

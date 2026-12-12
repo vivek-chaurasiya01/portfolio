@@ -23,7 +23,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="bg-white">
+    <div className="bg-transparent">
       {/* 1. Home / Hero Section */}
       <Hero />
 

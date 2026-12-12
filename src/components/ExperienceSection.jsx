@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import { Calendar, CheckCircle2, ExternalLink, MapPin, Briefcase } from 'lucide-react';
+import ScrollReveal from './common/ScrollReveal';
 
 const ExperienceSection = () => {
   const responsibilities = [
@@ -28,24 +29,27 @@ const ExperienceSection = () => {
   return (
     <section
       id="experience"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 bg-white border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
     >
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
-        <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
-          Work Experience
-        </span>
+      <ScrollReveal direction="left">
+        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+          <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
+            Work Experience
+          </span>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
-          Work <span className="text-emerald-600">Experience</span>
-        </h2>
-        <p className="text-gray-600 text-sm sm:text-base">
-          Hands-on professional engineering journey delivering production applications for real-world clients.
-        </p>
-      </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
+            Work <span className="text-emerald-600">Experience</span>
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base">
+            Hands-on professional engineering journey delivering production applications for real-world clients.
+          </p>
+        </div>
+      </ScrollReveal>
 
       {/* Modern Company Experience Card */}
-      <div className="rounded-xl border border-gray-200/80 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:border-emerald-400 hover:shadow-[0_12px_32px_rgba(5,150,105,0.12)] overflow-hidden transition-all duration-200">
+      <ScrollReveal direction="right" delay={60}>
+        <div className="rounded-xl border border-gray-200/80 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:border-emerald-400 hover:shadow-[0_12px_32px_rgba(5,150,105,0.12)] overflow-hidden transition-all duration-200">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           
           {/* Left: Company Image & Brand Card */}
@@ -121,15 +125,19 @@ const ExperienceSection = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {responsibilities.map((resp, idx) => (
-                    <div
+                    <ScrollReveal
                       key={idx}
-                      className="flex items-start gap-2.5 p-3.5 rounded-lg bg-white border border-gray-100 shadow-xs hover:border-emerald-200 hover:shadow-sm transition-all"
+                      direction={idx % 2 === 0 ? 'left' : 'right'}
+                      delay={(idx % 2) * 70}
+                      className="h-full"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span className="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium">
-                        {resp}
-                      </span>
-                    </div>
+                      <div className="h-full flex items-start gap-2.5 p-3.5 rounded-lg bg-white border border-gray-100 shadow-xs hover:border-emerald-200 hover:shadow-sm transition-all">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span className="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium">
+                          {resp}
+                        </span>
+                      </div>
+                    </ScrollReveal>
                   ))}
                 </div>
               </div>
@@ -165,6 +173,7 @@ const ExperienceSection = () => {
 
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 };
