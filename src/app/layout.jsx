@@ -10,6 +10,11 @@ export const metadata = {
     "Official portfolio of Vivek Chaurasiya, MERN Stack Developer.",
   keywords: ["Vivek Chaurasiya", "MERN Stack Developer", "React Developer", "Node.js Developer", "Full Stack Engineer", "Portfolio"],
   authors: [{ name: "Vivek Chaurasiya" }],
+  icons: {
+    icon: '/icon.png',
+    shortcut: '/icon.png',
+    apple: '/icon.png',
+  },
   openGraph: {
     title: "Vivek Chaurasiya | MERN Stack Developer",
     description: "Official portfolio of Vivek Chaurasiya, MERN Stack Developer.",

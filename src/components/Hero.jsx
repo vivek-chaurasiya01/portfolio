@@ -82,7 +82,7 @@ const Hero = () => {
       ref={heroRef}
       className="scroll-mt-24 relative z-10 w-full bg-gradient-to-b from-white via-white to-emerald-50/35 border-b border-gray-200/90 shadow-[0_12px_32px_-4px_rgba(15,23,42,0.08)]"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-10 lg:pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
         {/* LEFT COLUMN: Hero Typography, CTAs, Socials */}

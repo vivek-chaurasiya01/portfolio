@@ -86,11 +86,11 @@ const CertificationsSection = () => {
   return (
     <section
       id="certifications"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-11 border-t border-gray-100"
     >
       {/* Section Header */}
       <ScrollReveal direction="right">
-        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-6 lg:mb-8">
           <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
             Credentials &amp; Impact
           </span>
@@ -105,7 +105,7 @@ const CertificationsSection = () => {
       </ScrollReveal>
 
       {/* Block 1: Technical Certifications (Clean 2x2 Modern Grid) */}
-      <div className="mb-12">
+      <div className="mb-8">
         <ScrollReveal direction="left">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div className="flex items-center gap-3">

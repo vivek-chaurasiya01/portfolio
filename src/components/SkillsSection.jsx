@@ -166,12 +166,12 @@ const SkillsSection = () => {
   return (
     <section
       id="skills"
-      className="scroll-mt-24 relative z-10 w-full py-10 lg:py-14 bg-slate-50/50 border-t border-gray-100 overflow-hidden"
+      className="scroll-mt-24 relative z-10 w-full py-7 lg:py-10 bg-slate-50/50 border-t border-gray-100 overflow-hidden"
     >
       {/* Section Header */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         <ScrollReveal direction="right">
-          <div className="text-center max-w-2xl mx-auto mb-7 lg:mb-8">
+          <div className="text-center max-w-2xl mx-auto mb-5 lg:mb-6">
             <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
               Our Tech Stack
             </span>

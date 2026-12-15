@@ -13,7 +13,7 @@ import {
   GraduationCap, 
   FolderGit2, 
   Sparkles,
-  BookOpen
+  // BookOpen
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './common/TechIcons';
 import { toast } from 'react-toastify';
@@ -33,7 +33,7 @@ const Navbar = () => {
     { name: 'Projects', id: 'projects', icon: FolderGit2 },
     { name: 'Education', id: 'education', icon: GraduationCap },
     { name: 'Services', id: 'services', icon: Sparkles },
-    { name: 'Blogs', id: 'blogs', icon: BookOpen },
+    // { name: 'Blogs', id: 'blogs', icon: BookOpen },
     { name: 'Contact', id: 'contact', icon: Mail },
   ];
 
@@ -64,7 +64,7 @@ const Navbar = () => {
   useEffect(() => {
     if (pathname !== '/') return;
 
-    const sections = ['contact', 'blogs', 'services', 'education', 'projects', 'experience', 'skills', 'about', 'home'];
+    const sections = ['contact', /* 'blogs', */ 'services', 'education', 'projects', 'experience', 'skills', 'about', 'home'];
     const handleScrollSpy = () => {
       setScrolled(window.scrollY > 20);
 

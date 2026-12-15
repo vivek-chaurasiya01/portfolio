@@ -61,11 +61,11 @@ const StatsSection = () => {
   return (
     <section
       id="statistics"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-11 border-t border-gray-100"
     >
       {/* Section Header */}
       <ScrollReveal direction="right">
-        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-6 lg:mb-8">
           <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
             Achievements &amp; Statistics
           </span>
@@ -80,7 +80,7 @@ const StatsSection = () => {
       </ScrollReveal>
 
       {/* 4 Main Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
         {stats.map((item, idx) => {
           const Icon = item.icon;
           return (

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Layers,
+  CheckCircle2,
   ArrowRight,
   X,
   User,
@@ -106,11 +107,11 @@ const ServicesSection = () => {
   return (
     <section
       id="services"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 lg:py-20 border-t border-gray-100"
+      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-11 border-t border-gray-100"
     >
       {/* Section Header */}
       <ScrollReveal direction="left">
-        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-6 lg:mb-8">
           <span className="inline-block text-xs font-mono font-bold text-emerald-600 uppercase tracking-widest mb-2">
             Services
           </span>
@@ -142,7 +143,6 @@ const ServicesSection = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((svc, idx) => {
-            const serviceNo = svc.serviceNumber || String(idx + 1).padStart(2, '0');
             return (
               <ScrollReveal
                 key={svc._id || idx}
@@ -151,47 +151,48 @@ const ServicesSection = () => {
                 className="h-full flex"
               >
                 <div
-                  className="w-full rounded-xl border border-gray-200 hover:border-emerald-400 bg-white overflow-hidden flex flex-col justify-between transition-all duration-200 group shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
+                  className="w-full rounded-none border border-gray-200/90 hover:border-emerald-400 bg-white overflow-hidden flex flex-col justify-between transition-all duration-300 group shadow-[0_10px_30px_rgba(15,23,42,0.10)] hover:shadow-[0_18px_42px_rgba(5,150,105,0.18)] hover:-translate-y-1"
                 >
                   <div>
-                    {svc.image && (
-                      <div className="h-44 w-full overflow-hidden bg-gray-100 border-b border-gray-100 relative">
-                        <img
-                          src={resolveAssetUrl(svc.image)}
-                          alt={svc.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded bg-white/95 text-[11px] font-mono font-bold text-emerald-700 border border-emerald-200">
-                          SERVICE {serviceNo}
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="p-6 pb-0">
-                      {!svc.image && (
-                        <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
-                          <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center font-bold group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                            <Layers className="w-5 h-5" />
+                    {/* Framed Image Section */}
+                    <div className="p-3.5 pb-0">
+                      <div className="relative aspect-[16/9] w-full rounded-none overflow-hidden bg-slate-100 border border-gray-200/80 shadow-[0_6px_16px_rgba(15,23,42,0.08)]">
+                        {svc.image ? (
+                          <img
+                            src={resolveAssetUrl(svc.image)}
+                            alt={svc.title}
+                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-emerald-50 to-slate-100 flex flex-col items-center justify-center gap-2 text-emerald-700">
+                            <Layers className="w-8 h-8" />
+                            <span className="text-xs font-mono font-bold uppercase tracking-wider">
+                              {svc.title}
+                            </span>
                           </div>
-                          <span className="text-xs font-mono font-bold text-gray-400">
-                            SERVICE {serviceNo}
-                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="p-6 pt-5 pb-4">
+                      <div className="flex items-center gap-2.5 pb-3 mb-3 border-b border-gray-100">
+                        <div className="w-9 h-9 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                          <Layers className="w-4 h-4" />
                         </div>
-                      )}
+                        <h3 className="text-lg font-bold text-gray-900 group-hover:text-emerald-700 transition-colors leading-snug">
+                          {svc.title}
+                        </h3>
+                      </div>
 
-                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-emerald-700 transition-colors mb-2">
-                        {svc.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-5">
+                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
                         {svc.description}
                       </p>
 
                       {svc.features?.length > 0 && (
-                        <ul className="space-y-2 mb-6">
+                        <ul className="space-y-2">
                           {svc.features.map((feat, fIdx) => (
-                            <li key={fIdx} className="text-xs sm:text-sm text-gray-700 flex items-center gap-2 font-medium">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                            <li key={fIdx} className="text-xs sm:text-sm text-gray-700 flex items-start gap-2 font-medium">
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                               <span>{feat}</span>
                             </li>
                           ))}
@@ -200,11 +201,11 @@ const ServicesSection = () => {
                     </div>
                   </div>
 
-                  <div className="p-6 pt-0">
+                  <div className="p-6 pt-4 border-t border-gray-100 bg-gray-50/40">
                     <button
                       type="button"
                       onClick={() => handleOpenModal(svc.title)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200 hover:border-emerald-600 transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200 hover:border-emerald-600 shadow-xs hover:shadow-md transition-all cursor-pointer"
                     >
                       <span>Request Service</span>
                       <ArrowRight className="w-4 h-4" />

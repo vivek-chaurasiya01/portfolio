@@ -9,7 +9,7 @@ import EducationSection from '../components/EducationSection';
 import CertificationsSection from '../components/CertificationsSection';
 import ServicesSection from '../components/ServicesSection';
 import StatsSection from '../components/StatsSection';
-import BlogSection from '../components/BlogSection';
+// import BlogSection from '../components/BlogSection';
 import ContactSection from '../components/ContactSection';
 
 export default function HomePage() {
@@ -53,7 +53,7 @@ export default function HomePage() {
       <StatsSection />
 
       {/* 10. Technical Blog Section (Live from API) */}
-      <BlogSection />
+      {/* <BlogSection /> */}
 
       {/* 11. Contact Me Section (Form, Email, Phone, LinkedIn, Location) */}
       <ContactSection />
