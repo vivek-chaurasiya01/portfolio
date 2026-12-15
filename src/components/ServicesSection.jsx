@@ -2,71 +2,50 @@
 import React, { useState, useEffect } from 'react';
 import {
   Layers,
-  Layout,
-  Server,
-  Terminal,
-  LayoutDashboard,
   ArrowRight,
   X,
   User,
+  Mail,
   Phone,
   MessageSquare,
   Send
 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import ScrollReveal from './common/ScrollReveal';
-
-const services = [
-  {
-    id: "01",
-    title: "Full Stack Web Development",
-    icon: Layers,
-    description:
-      "End-to-end web product architecture using MERN Stack (React, Node.js, Express, MongoDB) tailored for enterprise scale, responsive performance, and secure cloud deployment.",
-    features: ["Custom Database Architecture", "Role-based Access Control", "End-to-End Testing & Deployment"]
-  },
-  {
-    id: "02",
-    title: "Frontend Development",
-    icon: Layout,
-    description:
-      "Engineering pixel-perfect, accessible, and high-performance user interfaces with React 19, Next.js, and Tailwind CSS with 100% Core Web Vitals optimization.",
-    features: ["Responsive Mobile-First UI", "State Management (Redux/Zustand)", "Modern Component Architecture"]
-  },
-  {
-    id: "03",
-    title: "Backend Development",
-    icon: Server,
-    description:
-      "Designing robust, microservices-ready Node.js and Express servers with efficient query pipelines, caching layers, and high-concurrency request throughput.",
-    features: ["Node.js & Express.js Engines", "Database Indexing & Sharding", "Session & JWT Security"]
-  },
-  {
-    id: "04",
-    title: "API Integration",
-    icon: Terminal,
-    description:
-      "Building well-documented RESTful APIs, third-party payment gateways (Stripe, Razorpay), real-time WebSockets (Socket.io), and external SaaS integrations.",
-    features: ["RESTful API Architecture", "Socket.io Live Channels", "Third-party Webhooks & SDKs"]
-  },
-  {
-    id: "05",
-    title: "Admin Dashboard Development",
-    icon: LayoutDashboard,
-    description:
-      "Creating dense, analytical administrative consoles with live reporting, transaction telemetry, interactive data grids, and user permission management.",
-    features: ["Interactive Charts & Telemetry", "Granular Access Matrix", "CSV/PDF Report Exporters"]
-  }
-];
+import { portfolioApi, resolveAssetUrl } from '../lib/api';
 
 const ServicesSection = () => {
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [selectedService, setSelectedService] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
+    email: '',
     mobile: '',
     message: ''
   });
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    portfolioApi
+      .getServices()
+      .then((res) => {
+        if (!active) return;
+        setServices(Array.isArray(res.data) ? res.data : []);
+      })
+      .catch((err) => {
+        if (active) setError(err.message || 'Could not load services');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Close modal on Escape key & lock body scroll when open
   useEffect(() => {
@@ -99,20 +78,29 @@ const ServicesSection = () => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.mobile.trim() || !formData.message.trim()) {
-      toast.error("Please fill in Name, Mobile, and Message!");
+    if (!formData.name.trim() || !formData.email.trim() || !formData.mobile.trim() || !formData.message.trim()) {
+      toast.error("Please fill in Name, Email, Mobile, and Message!");
       return;
     }
 
     setSubmitting(true);
-    setTimeout(() => {
+    try {
+      await portfolioApi.bookDemo({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.mobile.trim(),
+        message: `[Service Request: ${selectedService}] ${formData.message.trim()}`,
+      });
       toast.success(`Request sent for "${selectedService}"! I will contact you soon. 🚀`);
-      setSubmitting(false);
-      setFormData({ name: '', mobile: '', message: '' });
+      setFormData({ name: '', email: '', mobile: '', message: '' });
       setSelectedService(null);
-    }, 500);
+    } catch (err) {
+      toast.error(err.message || "Failed to send request. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -136,61 +124,98 @@ const ServicesSection = () => {
         </div>
       </ScrollReveal>
 
-      {/* 5 Services Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((svc, idx) => {
-          const Icon = svc.icon;
-          return (
-            <ScrollReveal
-              key={svc.id}
-              direction={idx % 2 === 0 ? 'left' : 'right'}
-              delay={(idx % 3) * 80}
-              className="h-full flex"
-            >
-              <div
-                className="w-full rounded-xl border border-gray-200 hover:border-emerald-400 bg-white p-6 flex flex-col justify-between transition-all duration-200 group shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
+      {/* Services Cards Grid */}
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-72 rounded-xl border border-gray-200 bg-white animate-pulse" />
+          ))}
+        </div>
+      ) : error ? (
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-8 text-center text-sm font-medium text-rose-700">
+          {error}
+        </div>
+      ) : services.length === 0 ? (
+        <div className="rounded-xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
+          No services available right now. Add services from the Admin Panel to display them here.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((svc, idx) => {
+            const serviceNo = svc.serviceNumber || String(idx + 1).padStart(2, '0');
+            return (
+              <ScrollReveal
+                key={svc._id || idx}
+                direction={idx % 2 === 0 ? 'left' : 'right'}
+                delay={(idx % 3) * 80}
+                className="h-full flex"
               >
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
-                  <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center font-bold group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                    <Icon className="w-5 h-5" />
+                <div
+                  className="w-full rounded-xl border border-gray-200 hover:border-emerald-400 bg-white overflow-hidden flex flex-col justify-between transition-all duration-200 group shadow-[0_4px_18px_rgba(15,23,42,0.06)] hover:shadow-[0_10px_28px_rgba(5,150,105,0.12)]"
+                >
+                  <div>
+                    {svc.image && (
+                      <div className="h-44 w-full overflow-hidden bg-gray-100 border-b border-gray-100 relative">
+                        <img
+                          src={resolveAssetUrl(svc.image)}
+                          alt={svc.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded bg-white/95 text-[11px] font-mono font-bold text-emerald-700 border border-emerald-200">
+                          SERVICE {serviceNo}
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="p-6 pb-0">
+                      {!svc.image && (
+                        <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
+                          <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center font-bold group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <Layers className="w-5 h-5" />
+                          </div>
+                          <span className="text-xs font-mono font-bold text-gray-400">
+                            SERVICE {serviceNo}
+                          </span>
+                        </div>
+                      )}
+
+                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-emerald-700 transition-colors mb-2">
+                        {svc.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-5">
+                        {svc.description}
+                      </p>
+
+                      {svc.features?.length > 0 && (
+                        <ul className="space-y-2 mb-6">
+                          {svc.features.map((feat, fIdx) => (
+                            <li key={fIdx} className="text-xs sm:text-sm text-gray-700 flex items-center gap-2 font-medium">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
-                  <span className="text-xs font-mono font-bold text-gray-400">
-                    SERVICE {svc.id}
-                  </span>
+
+                  <div className="p-6 pt-0">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenModal(svc.title)}
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200 hover:border-emerald-600 transition-all cursor-pointer"
+                    >
+                      <span>Request Service</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
-
-                <h3 className="text-lg font-bold text-gray-900 group-hover:text-emerald-700 transition-colors mb-2">
-                  {svc.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-5">
-                  {svc.description}
-                </p>
-
-                <ul className="space-y-2 mb-6">
-                  {svc.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="text-xs sm:text-sm text-gray-700 flex items-center gap-2 font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleOpenModal(svc.title)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200 hover:border-emerald-600 transition-all cursor-pointer"
-              >
-                <span>Request Service</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              </div>
-            </ScrollReveal>
-          );
-        })}
-      </div>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+      )}
 
       {/* Service Request Modal */}
       {selectedService && (
@@ -206,7 +231,7 @@ const ServicesSection = () => {
             <div className="px-6 py-4 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-4">
               <div>
                 <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase tracking-wider">
-                  Request Service
+                  Request Service / Book Demo
                 </span>
                 <h3 className="text-lg font-bold text-gray-900 leading-snug">
                   {selectedService}
@@ -224,8 +249,6 @@ const ServicesSection = () => {
 
             {/* Modal Form */}
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
-              
-              {/* Name */}
               <div>
                 <label className="block text-xs font-mono font-bold text-gray-700 uppercase mb-1.5">
                   Your Name
@@ -244,7 +267,24 @@ const ServicesSection = () => {
                 </div>
               </div>
 
-              {/* Mobile */}
+              <div>
+                <label className="block text-xs font-mono font-bold text-gray-700 uppercase mb-1.5">
+                  Email Address
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="you@example.com"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-md border border-gray-300 focus:border-emerald-600 focus:outline-none text-sm text-gray-900 placeholder:text-gray-400 transition-colors"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-mono font-bold text-gray-700 uppercase mb-1.5">
                   Mobile Number
@@ -263,7 +303,6 @@ const ServicesSection = () => {
                 </div>
               </div>
 
-              {/* Message */}
               <div>
                 <label className="block text-xs font-mono font-bold text-gray-700 uppercase mb-1.5">
                   Message
@@ -272,7 +311,7 @@ const ServicesSection = () => {
                   <MessageSquare className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
                   <textarea
                     name="message"
-                    rows={4}
+                    rows={3}
                     value={formData.message}
                     onChange={handleChange}
                     required
@@ -282,7 +321,6 @@ const ServicesSection = () => {
                 </div>
               </div>
 
-              {/* Actions */}
               <div className="pt-2 flex items-center gap-3">
                 <button
                   type="button"
@@ -300,7 +338,6 @@ const ServicesSection = () => {
                   <Send className="w-3.5 h-3.5" />
                 </button>
               </div>
-
             </form>
           </div>
         </div>

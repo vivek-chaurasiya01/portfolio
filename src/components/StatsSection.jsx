@@ -73,7 +73,7 @@ const StatsSection = () => {
           <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
             Key Statistics &amp; <span className="text-emerald-600">Professional Impact</span>
           </h2>
-          <p className="text-gray-600 text-sm sm:text-base">
+          <p className="text-gray-600 text-base sm:text-[18px] font-normal">
             Quantifiable milestones and code metrics reflecting dedication to consistent software delivery.
           </p>
         </div>
@@ -91,7 +91,7 @@ const StatsSection = () => {
               className="h-full"
             >
               <div
-                className="h-full group p-6 rounded-none border border-gray-200 bg-white hover:border-emerald-500 transition-all duration-200 shadow-[0_4px_14px_rgba(15,23,42,0.06)] hover:shadow-[0_8px_24px_rgba(5,150,105,0.10)]"
+                className="h-full group p-6 rounded-none border border-gray-200 bg-white hover:border-emerald-500 transition-all duration-200 shadow-[0_4px_14px_rgba(15,23,42,0.06)] hover:shadow-[0_8px_24px_rgba(4,15,26,0.10)]"
               >
               <div className="flex items-center justify-between mb-4">
                 <div className="w-11 h-11 rounded-none shadow-none bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
@@ -137,7 +137,7 @@ const StatsSection = () => {
                 className="h-full"
               >
                 <div
-                  className="h-full p-5 rounded-none bg-gray-50/70 border border-gray-200/80 hover:bg-white hover:border-emerald-400 transition-all duration-200 shadow-[0_4px_14px_rgba(15,23,42,0.06)] hover:shadow-[0_8px_24px_rgba(5,150,105,0.10)]"
+                  className="h-full p-5 rounded-none bg-gray-50/70 border border-gray-200/80 hover:bg-white hover:border-emerald-400 transition-all duration-200 shadow-[0_4px_14px_rgba(15,23,42,0.06)] hover:shadow-[0_8px_24px_rgba(4,15,26,0.10)]"
                 >
                 <div className="flex items-center gap-2.5 mb-2.5">
                   <div className="w-8 h-8 rounded-none shadow-none bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">

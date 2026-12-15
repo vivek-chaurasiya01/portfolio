@@ -1,16 +1,19 @@
 'use client';
-import React, { useRef } from 'react';
-import Link from 'next/link';
+import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, Code2, Download, Mail, Phone } from 'lucide-react';
+import { CalendarCheck, Code2, Download, Mail, Phone, Send, User, X } from 'lucide-react';
 import { TypeAnimation } from 'react-type-animation';
 import { GithubIcon, LinkedinIcon } from './common/TechIcons';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa6';
 import { toast } from 'react-toastify';
+import { portfolioApi } from '../lib/api';
 
 const Hero = () => {
   const heroRef = useRef(null);
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
+  const [demoForm, setDemoForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [booking, setBooking] = useState(false);
 
   useGSAP(() => {
     gsap.from('.hero-left-anim > *', {
@@ -48,10 +51,35 @@ const Hero = () => {
     }
   };
 
+  const handleBookDemoSubmit = async (e) => {
+    e.preventDefault();
+    if (!demoForm.name.trim() || !demoForm.email.trim() || !demoForm.phone.trim()) {
+      toast.error('Please fill in Name, Email, and Phone.');
+      return;
+    }
+
+    setBooking(true);
+    try {
+      const res = await portfolioApi.bookDemo({
+        name: demoForm.name.trim(),
+        email: demoForm.email.trim(),
+        phone: demoForm.phone.trim(),
+        message: demoForm.message.trim(),
+      });
+      toast.success(res.message || 'Demo booked successfully! 🚀');
+      setDemoForm({ name: '', email: '', phone: '', message: '' });
+      setDemoModalOpen(false);
+    } catch (err) {
+      toast.error(err.message || 'Failed to book demo. Please try again.');
+    } finally {
+      setBooking(false);
+    }
+  };
+
   return (
-    <section 
-      id="home" 
-      ref={heroRef} 
+    <section
+      id="home"
+      ref={heroRef}
       className="scroll-mt-24 relative z-10 w-full bg-gradient-to-b from-white via-white to-emerald-50/35 border-b border-gray-200/90 shadow-[0_12px_32px_-4px_rgba(15,23,42,0.08)]"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20">
@@ -59,7 +87,6 @@ const Hero = () => {
 
         {/* LEFT COLUMN: Hero Typography, CTAs, Socials */}
         <div className="hero-left-anim lg:col-span-7 flex flex-col items-start text-left">
-          
           {/* Main Title */}
           <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold text-gray-900 tracking-[-0.015em] leading-[1.15] mb-3">
             Vivek <span className="text-emerald-600 font-extrabold">Chaurasiya</span>
@@ -93,18 +120,27 @@ const Hero = () => {
           </p>
 
           {/* Action Buttons */}
-          <div className="flex flex-row items-center gap-3 sm:gap-4 mb-10 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-10 w-full sm:w-auto">
             <button
               onClick={handleDownloadResume}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap rounded-lg shadow-sm"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap rounded-lg shadow-sm"
             >
               <Download className="w-4 h-4 stroke-[2.5]" />
               <span>Download Resume</span>
             </button>
 
             <button
+              type="button"
+              onClick={() => setDemoModalOpen(true)}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 hover:border-emerald-400 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap rounded-lg shadow-sm"
+            >
+              <CalendarCheck className="w-4 h-4" />
+              <span>Book Demo</span>
+            </button>
+
+            <button
               onClick={scrollToContact}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-gray-900 bg-white hover:bg-emerald-50 hover:text-emerald-700 border border-gray-300 hover:border-emerald-600 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap rounded-lg shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-gray-900 bg-white hover:bg-emerald-50 hover:text-emerald-700 border border-gray-300 hover:border-emerald-600 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap rounded-lg shadow-sm"
             >
               <Mail className="w-4 h-4" />
               <span>Contact Me</span>
@@ -113,10 +149,7 @@ const Hero = () => {
 
           {/* Bottom Strip: Socials Icons */}
           <div className="pt-6 border-t border-gray-100 w-full">
-
-            {/* Social Icons Row */}
             <div className="flex items-center gap-3">
-              
               {/* WhatsApp */}
               <a
                 href="https://wa.me/917068767516"
@@ -175,9 +208,7 @@ const Hero = () => {
                 <GithubIcon className="w-4 h-4" />
               </a>
             </div>
-
           </div>
-
         </div>
 
         {/* RIGHT COLUMN: Profile Photo */}
@@ -193,6 +224,119 @@ const Hero = () => {
 
         </div>
       </div>
+
+      {/* Book Demo Modal */}
+      {demoModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/60 backdrop-blur-sm p-4"
+          onClick={() => setDemoModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-md bg-white rounded-xl border border-gray-200 shadow-xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-6 py-4 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-4">
+              <div>
+                <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase tracking-wider">
+                  Schedule Live Session
+                </span>
+                <h3 className="text-lg font-bold text-gray-900">Book a Project Demo</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDemoModalOpen(false)}
+                className="w-8 h-8 rounded-md bg-white border border-gray-200 text-gray-600 hover:text-gray-900 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleBookDemoSubmit} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-mono font-bold text-gray-700 uppercase mb-1.5">
+                  Your Name *
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    required
+                    value={demoForm.name}
+                    onChange={(e) => setDemoForm((p) => ({ ...p, name: e.target.value }))}
+                    placeholder="Enter your name"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-md border border-gray-300 focus:border-emerald-600 outline-none text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono font-bold text-gray-700 uppercase mb-1.5">
+                  Email Address *
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    required
+                    value={demoForm.email}
+                    onChange={(e) => setDemoForm((p) => ({ ...p, email: e.target.value }))}
+                    placeholder="you@example.com"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-md border border-gray-300 focus:border-emerald-600 outline-none text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono font-bold text-gray-700 uppercase mb-1.5">
+                  Phone Number *
+                </label>
+                <div className="relative">
+                  <Phone className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="tel"
+                    required
+                    value={demoForm.phone}
+                    onChange={(e) => setDemoForm((p) => ({ ...p, phone: e.target.value }))}
+                    placeholder="+91 98765 43210"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-md border border-gray-300 focus:border-emerald-600 outline-none text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono font-bold text-gray-700 uppercase mb-1.5">
+                  Message
+                </label>
+                <textarea
+                  rows={3}
+                  value={demoForm.message}
+                  onChange={(e) => setDemoForm((p) => ({ ...p, message: e.target.value }))}
+                  placeholder="Tell me what you'd like to see in the demo..."
+                  className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 focus:border-emerald-600 outline-none text-sm resize-none"
+                />
+              </div>
+
+              <div className="pt-2 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setDemoModalOpen(false)}
+                  className="flex-1 py-2.5 rounded-md border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={booking}
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer disabled:opacity-60"
+                >
+                  <span>{booking ? 'Booking...' : 'Book Demo'}</span>
+                  <Send className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

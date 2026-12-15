@@ -103,7 +103,7 @@ const EducationSection = () => {
           <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-gray-900 tracking-tight leading-tight mb-3">
             Academic <span className="text-emerald-600">Background</span>
           </h2>
-          <p className="text-gray-600 text-sm sm:text-base">
+          <p className="text-gray-600 text-base sm:text-[18px] font-normal">
             Formal engineering degrees and technical qualifications in Information Technology &amp; Computer Science.
           </p>
         </div>
@@ -120,7 +120,7 @@ const EducationSection = () => {
               delay={60}
             >
               <div
-                className="rounded-xl border border-gray-200/80 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:border-emerald-400 hover:shadow-[0_12px_32px_rgba(5,150,105,0.12)] overflow-hidden transition-all duration-200"
+                className="rounded-xl border border-gray-200/80 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:border-emerald-400 hover:shadow-[0_12px_32px_rgba(4,15,26,0.12)] overflow-hidden transition-all duration-200"
               >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 
