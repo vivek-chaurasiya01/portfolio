@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { ArrowRight, ArrowUp } from 'lucide-react';
 import {
@@ -33,6 +33,16 @@ const moreLinks = [
 const Footer = () => {
   const router = useRouter();
   const pathname = usePathname();
+  const [showTopBtn, setShowTopBtn] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowTopBtn(window.scrollY > 320);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const scrollToSection = (e, targetId) => {
     if (e) e.preventDefault();
@@ -276,28 +286,31 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright & Back to Top Bar */}
+        {/* Bottom Copyright Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 text-center sm:text-left">
           <div>
             © {new Date().getFullYear()}{' '}
             <strong className="text-gray-900 font-bold">Vivek Chaurasiya</strong> • All rights reserved.
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="hidden md:inline font-mono text-[11px] text-gray-400">
-              Built with Next.js &amp; MERN Stack
-            </span>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-none border border-gray-200 hover:border-emerald-600 hover:bg-emerald-600 hover:text-white bg-gray-50/70 text-gray-800 font-bold transition-all cursor-pointer group"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white transition-colors" />
-            </button>
-          </div>
+          <span className="font-mono text-[11px] text-gray-400">
+            Built with Next.js &amp; MERN Stack
+          </span>
         </div>
       </div>
+
+      {/* Floating Right-Side Scroll-to-Top Button */}
+      {showTopBtn && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to Top"
+          title="Back to Top"
+          className="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-none bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-700 shadow-[0_8px_24px_rgba(5,150,105,0.32)] hover:shadow-[0_12px_28px_rgba(5,150,105,0.42)] hover:-translate-y-0.5 flex items-center justify-center transition-all cursor-pointer"
+        >
+          <ArrowUp className="w-5 h-5 stroke-[2.5]" />
+        </button>
+      )}
     </footer>
   );
 };

@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useRouter, usePathname } from 'next/navigation';
 import { 
   ArrowRight, 
@@ -103,13 +104,14 @@ const Navbar = () => {
   };
 
   return (
-    <header 
-      className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-200 bg-white/95 backdrop-blur-md rounded-b-2xl border-b border-gray-100 ${
-        scrolled
-          ? 'shadow-[0_10px_30px_rgba(15,23,42,0.10)]'
-          : 'shadow-[0_4px_20px_rgba(15,23,42,0.06)]'
-      }`}
-    >
+    <>
+      <header 
+        className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-200 bg-white/95 backdrop-blur-md rounded-b-2xl border-b border-gray-100 ${
+          scrolled
+            ? 'shadow-[0_10px_30px_rgba(15,23,42,0.10)]'
+            : 'shadow-[0_4px_20px_rgba(15,23,42,0.06)]'
+        }`}
+      >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between">
         
         {/* ========================================================================= */}
@@ -176,85 +178,76 @@ const Navbar = () => {
 
         </div>
 
-      </div>
-
-      {/* ========================================================================= */}
-      {/* MOBILE DRAWER MENU */}
-      {/* ========================================================================= */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-20 sm:top-24 z-40 bg-white overflow-y-auto flex flex-col justify-between p-6">
-          
-          <div className="flex flex-col gap-5">
-            
-            <div className="p-3.5 bg-emerald-50 border border-emerald-200 flex items-center justify-between rounded-xl shadow-sm">
-              <img 
-                src="/logo.png?v=4" 
-                alt="Vivek Chaurasiya" 
-                className="h-11 sm:h-12 w-auto max-w-[210px] object-contain select-none" 
-              />
-              <span className="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 border border-emerald-300 rounded-md">
-                Available
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeSection === item.id && pathname === '/';
-                return (
-                  <button
-                    key={item.name}
-                    onClick={(e) => scrollToSection(e, item.id)}
-                    className={`flex items-center gap-2.5 p-3 text-xs sm:text-sm font-bold transition-all rounded-lg shadow-xs text-left ${
-                      isActive
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-gray-50 text-gray-800 hover:bg-emerald-50 hover:text-emerald-700'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    <span>{item.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              onClick={handleLetsTalk}
-              className="w-full py-3.5 font-bold text-white bg-emerald-600 hover:bg-emerald-700 border border-emerald-700 flex items-center justify-center gap-2 text-sm rounded-lg shadow-sm cursor-pointer"
-            >
-              <span>Let's Discuss Opportunities</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-          </div>
-
-          <div className="pt-4 mt-6 border-t border-gray-200 flex flex-col gap-3">
-            <div className="flex items-center justify-center gap-3">
-              <a
-                href="https://github.com/vivek-chaurasiya01"
-                target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:text-emerald-600 hover:border-emerald-600 rounded-lg shadow-xs"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/vivek-chaurasiya-84919029b"
-                target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:text-[#0a66c2] hover:border-[#0a66c2] rounded-lg shadow-xs"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
-            </div>
-            <p className="text-[11px] text-gray-500 text-center font-mono">
-              © {new Date().getFullYear()} Vivek Chaurasiya • All rights reserved.
-            </p>
-          </div>
-
         </div>
-      )}
-    </header>
+      </header>
+
+      {/* ========================================================================= */}
+      {/* MOBILE DRAWER MENU (Portaled outside header so backdrop-blur doesn't clip fixed inset) */}
+      {/* ========================================================================= */}
+      {mobileMenuOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div className="lg:hidden fixed inset-x-0 top-20 sm:top-24 bottom-0 z-[60] bg-white border-t border-gray-100 overflow-y-auto flex flex-col justify-between p-5 sm:p-6 shadow-xl">
+            <div className="flex flex-col gap-5">
+              <div className="grid grid-cols-2 gap-2.5">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeSection === item.id && pathname === '/';
+                  return (
+                    <button
+                      key={item.name}
+                      type="button"
+                      onClick={(e) => scrollToSection(e, item.id)}
+                      className={`flex items-center gap-2.5 p-3 text-xs sm:text-sm font-bold transition-all rounded-lg shadow-xs text-left cursor-pointer ${
+                        isActive
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-gray-50 text-gray-800 hover:bg-emerald-50 hover:text-emerald-700'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span>{item.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleLetsTalk}
+                className="w-full py-3.5 font-bold text-white bg-emerald-600 hover:bg-emerald-700 border border-emerald-700 flex items-center justify-center gap-2 text-sm rounded-lg shadow-sm cursor-pointer"
+              >
+                <span>Let's Discuss Opportunities</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="pt-4 mt-6 border-t border-gray-200 flex flex-col gap-3">
+              <div className="flex items-center justify-center gap-3">
+                <a
+                  href="https://github.com/vivek-chaurasiya01"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-9 h-9 border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:text-emerald-600 hover:border-emerald-600 rounded-lg shadow-xs"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/vivek-chaurasiya-84919029b"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-9 h-9 border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:text-[#0a66c2] hover:border-[#0a66c2] rounded-lg shadow-xs"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                </a>
+              </div>
+              <p className="text-[11px] text-gray-500 text-center font-mono">
+                © {new Date().getFullYear()} Vivek Chaurasiya • All rights reserved.
+              </p>
+            </div>
+          </div>,
+          document.body
+        )}
+    </>
   );
 };
 

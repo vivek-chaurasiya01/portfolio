@@ -76,7 +76,7 @@ export default function PwaSupport() {
   if (!visible || !deferredPrompt) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 max-w-xs bg-white border border-emerald-500/40 shadow-[0_14px_34px_rgba(15,23,42,0.16)] p-3.5 flex items-center gap-3">
+    <div className="fixed bottom-5 left-5 z-40 max-w-xs bg-white border border-emerald-500/40 shadow-[0_14px_34px_rgba(15,23,42,0.16)] p-3.5 flex items-center gap-3">
       <img
         src="/pwa-192x192.png"
         alt="Vivek Dev App"
