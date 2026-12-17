@@ -1,7 +1,8 @@
 'use client';
 import React from 'react';
-import { Calendar, CheckCircle2, ExternalLink, MapPin, Briefcase } from 'lucide-react';
+import { Calendar, CheckCircle2, ExternalLink, Briefcase } from 'lucide-react';
 import ScrollReveal from './common/ScrollReveal';
+import { SkeletonImage } from './common/SkeletonImage';
 
 const ExperienceSection = () => {
   const responsibilities = [
@@ -52,38 +53,22 @@ const ExperienceSection = () => {
         <div className="rounded-xl border border-gray-200/80 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] hover:border-emerald-400 hover:shadow-[0_12px_32px_rgba(4,15,26,0.12)] overflow-hidden transition-all duration-200">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           
-          {/* Left: Company Image & Brand Card */}
-          <div className="lg:col-span-4 relative bg-gray-100 min-h-[260px] lg:min-h-full overflow-hidden group flex flex-col justify-between">
-            <img
-              src="/digicoders-company.jpg"
+          {/* Left: Company Image & Logo Only */}
+          <div className="lg:col-span-4 relative bg-gray-100 min-h-[280px] lg:min-h-full overflow-hidden group">
+            <SkeletonImage
+              src="/digicoders-company.jpg?v=2"
               alt="DigiCoders Technologies Private Limited, Lucknow"
-              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 absolute inset-0"
+              containerClassName="absolute inset-0"
+              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-gray-900/20 to-transparent" />
 
-            {/* Top Location Tag */}
-            <div className="relative z-10 p-4 flex justify-between items-start">
-              <div className="bg-white/95 backdrop-blur-sm px-3 py-1 rounded-md border border-gray-200 flex items-center gap-1.5 text-xs font-semibold text-gray-800">
-                <MapPin className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Lucknow, UP</span>
-              </div>
-            </div>
-
-            {/* Bottom Company Overlay Info */}
-            <div className="relative z-10 p-5 text-white">
-              <div className="inline-block bg-white px-3 py-1.5 rounded-md mb-3">
-                <img
-                  src="/digicoders-logo.png"
-                  alt="DigiCoders Technologies Logo"
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
-              <div className="text-sm font-bold text-white">
-                DigiCoders Technologies Pvt. Ltd.
-              </div>
-              <div className="text-xs text-emerald-300 font-mono mt-0.5">
-                Software &amp; App Development Company
-              </div>
+            {/* DigiCoders Logo Badge Only */}
+            <div className="absolute bottom-4 left-4 z-10 bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-md border border-gray-200/80 shadow-sm">
+              <img
+                src="/digicoders-logo.png"
+                alt="DigiCoders Technologies Logo"
+                className="h-7 w-auto object-contain"
+              />
             </div>
           </div>
 

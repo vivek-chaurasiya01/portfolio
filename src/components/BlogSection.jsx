@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Clock, Eye } from 'lucide-react';
 import ScrollReveal from './common/ScrollReveal';
+import { CardSkeletonGrid, SkeletonImage } from './common/SkeletonImage';
 import { portfolioApi, resolveAssetUrl } from '../lib/api';
 
 const BlogSection = () => {
@@ -49,11 +50,7 @@ const BlogSection = () => {
       </ScrollReveal>
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-80 rounded-none border border-gray-200 bg-white animate-pulse" />
-          ))}
-        </div>
+        <CardSkeletonGrid count={3} rows={3} />
       ) : error ? (
         <div className="rounded-none border border-rose-200 bg-rose-50 p-8 text-center text-sm font-medium text-rose-700">
           {error}
@@ -80,9 +77,10 @@ const BlogSection = () => {
                   <div className="p-3.5 pb-0">
                     <div className="relative aspect-[16/9] w-full rounded-none overflow-hidden bg-slate-100 border border-gray-200/80 shadow-[0_6px_16px_rgba(15,23,42,0.08)]">
                       {blog.coverImage ? (
-                        <img
+                        <SkeletonImage
                           src={resolveAssetUrl(blog.coverImage)}
                           alt={blog.title}
+                          containerClassName="absolute inset-0 bg-white"
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
@@ -103,11 +101,11 @@ const BlogSection = () => {
 
                   {/* Card Body */}
                   <div className="p-6 pt-5 pb-4">
-                    <div className="flex items-start gap-2.5 pb-3 mb-3 border-b border-gray-100">
-                      <div className="w-9 h-9 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors mt-0.5">
+                    <div className="flex items-center gap-3 pb-3 mb-3 border-b border-gray-100">
+                      <div className="w-9 h-9 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                         <BookOpen className="w-4 h-4" />
                       </div>
-                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-emerald-700 transition-colors leading-snug line-clamp-2">
+                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-emerald-700 transition-colors leading-tight line-clamp-2">
                         {blog.title}
                       </h3>
                     </div>

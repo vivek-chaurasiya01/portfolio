@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ArrowLeft, Calendar, ChevronDown, Clock, ExternalLink, Eye, HelpCircle, User } from 'lucide-react';
 import { portfolioApi, resolveAssetUrl } from '../../../lib/api';
+import { SkeletonImage } from '../../../components/common/SkeletonImage';
 
 export default function BlogDetailPage() {
   const params = useParams();
@@ -36,8 +37,19 @@ export default function BlogDetailPage() {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-8 py-16">
-        <div className="h-96 rounded-2xl bg-white border border-gray-200 animate-pulse" />
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 py-12 space-y-6">
+        <div className="h-5 w-32 skeleton-shimmer" />
+        <div className="space-y-3">
+          <div className="h-6 w-44 skeleton-shimmer" />
+          <div className="h-10 w-3/4 skeleton-shimmer" />
+        </div>
+        <div className="aspect-[16/9] max-h-[420px] w-full skeleton-shimmer border border-gray-200" />
+        <div className="bg-white rounded-2xl border border-gray-200 p-8 space-y-3">
+          <div className="h-4 w-full skeleton-shimmer" />
+          <div className="h-4 w-11/12 skeleton-shimmer" />
+          <div className="h-4 w-4/5 skeleton-shimmer" />
+          <div className="h-4 w-full skeleton-shimmer" />
+        </div>
       </div>
     );
   }
@@ -114,10 +126,11 @@ export default function BlogDetailPage() {
       </header>
 
       {blog.coverImage && (
-        <div className="rounded-2xl overflow-hidden border border-gray-200 bg-gray-100 max-h-[460px]">
-          <img
+        <div className="rounded-2xl overflow-hidden border border-gray-200 bg-gray-100 aspect-[16/9] max-h-[460px]">
+          <SkeletonImage
             src={resolveAssetUrl(blog.coverImage)}
             alt={blog.title}
+            priority
             className="w-full h-full object-cover"
           />
         </div>

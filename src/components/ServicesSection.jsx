@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Layers,
   CheckCircle2,
@@ -13,6 +14,8 @@ import {
 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import ScrollReveal from './common/ScrollReveal';
+import { CardSkeletonGrid, SkeletonImage } from './common/SkeletonImage';
+import SectionCard from './common/SectionCard';
 import { portfolioApi, resolveAssetUrl } from '../lib/api';
 
 const ServicesSection = () => {
@@ -105,10 +108,8 @@ const ServicesSection = () => {
   };
 
   return (
-    <section
-      id="services"
-      className="scroll-mt-24 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-11 border-t border-gray-100"
-    >
+    <>
+      <SectionCard id="services">
       {/* Section Header */}
       <ScrollReveal direction="left">
         <div className="text-center max-w-2xl mx-auto mb-6 lg:mb-8">
@@ -127,11 +128,7 @@ const ServicesSection = () => {
 
       {/* Services Cards Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-72 rounded-xl border border-gray-200 bg-white animate-pulse" />
-          ))}
-        </div>
+        <CardSkeletonGrid count={6} rows={3} />
       ) : error ? (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-8 text-center text-sm font-medium text-rose-700">
           {error}
@@ -158,10 +155,19 @@ const ServicesSection = () => {
                     <div className="p-3.5 pb-0">
                       <div className="relative aspect-[16/9] w-full rounded-none overflow-hidden bg-slate-100 border border-gray-200/80 shadow-[0_6px_16px_rgba(15,23,42,0.08)]">
                         {svc.image ? (
-                          <img
+                          <SkeletonImage
                             src={resolveAssetUrl(svc.image)}
                             alt={svc.title}
-                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            containerClassName="absolute inset-0 bg-white"
+                            className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-500"
+                            fallback={
+                              <div className="w-full h-full bg-gradient-to-br from-emerald-50 to-slate-100 flex flex-col items-center justify-center gap-2 text-emerald-700">
+                                <Layers className="w-8 h-8" />
+                                <span className="text-xs font-mono font-bold uppercase tracking-wider">
+                                  {svc.title}
+                                </span>
+                              </div>
+                            }
                           />
                         ) : (
                           <div className="w-full h-full bg-gradient-to-br from-emerald-50 to-slate-100 flex flex-col items-center justify-center gap-2 text-emerald-700">
@@ -217,17 +223,20 @@ const ServicesSection = () => {
           })}
         </div>
       )}
+      </SectionCard>
 
       {/* Service Request Modal */}
-      {selectedService && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/60 backdrop-blur-sm p-4"
-          onClick={handleCloseModal}
-        >
+      {selectedService &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="w-full max-w-md bg-white rounded-xl border border-gray-200 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/65 backdrop-blur-sm p-4"
+            onClick={handleCloseModal}
           >
+            <div
+              className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-xl border border-gray-200 shadow-2xl animate-in fade-in zoom-in-95 duration-200"
+              onClick={(e) => e.stopPropagation()}
+            >
             {/* Modal Header */}
             <div className="px-6 py-4 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-4">
               <div>
@@ -341,9 +350,10 @@ const ServicesSection = () => {
               </div>
             </form>
           </div>
-        </div>
-      )}
-    </section>
+        </div>,
+          document.body
+        )}
+    </>
   );
 };
 

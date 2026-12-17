@@ -2,6 +2,7 @@
 import React from 'react';
 import { Calendar, ExternalLink, MapPin, Award, BookOpen } from 'lucide-react';
 import ScrollReveal from './common/ScrollReveal';
+import { SkeletonImage } from './common/SkeletonImage';
 
 const EducationSection = () => {
   const educationRows = [
@@ -130,9 +131,10 @@ const EducationSection = () => {
                     isImageRight ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
-                  <img
+                  <SkeletonImage
                     src={edu.campusImg}
                     alt={edu.campusAlt}
+                    containerClassName="absolute inset-0"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-3 py-1 rounded-md border border-gray-200 flex items-center gap-1.5 text-xs font-semibold text-gray-800">

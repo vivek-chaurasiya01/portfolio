@@ -11,9 +11,9 @@ export const metadata = {
   keywords: ["Vivek Chaurasiya", "MERN Stack Developer", "React Developer", "Node.js Developer", "Full Stack Engineer", "Portfolio"],
   authors: [{ name: "Vivek Chaurasiya" }],
   icons: {
-    icon: '/icon.png',
-    shortcut: '/icon.png',
-    apple: '/icon.png',
+    icon: '/icon.png?v=3',
+    shortcut: '/icon.png?v=3',
+    apple: '/icon.png?v=3',
   },
   openGraph: {
     title: "Vivek Chaurasiya | MERN Stack Developer",
@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-white text-gray-900 selection:bg-emerald-600 selection:text-white overflow-x-hidden font-sans relative flex flex-col justify-between">
+      <body className="min-h-screen bg-[#fcfefd] text-gray-900 selection:bg-emerald-600 selection:text-white overflow-x-hidden font-sans relative flex flex-col justify-between">
         <BackgroundGlow />
         <Navbar />
         <main className="relative z-10 flex-1 pt-20 sm:pt-24 overflow-x-hidden">

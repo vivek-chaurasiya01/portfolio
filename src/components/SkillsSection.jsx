@@ -166,7 +166,7 @@ const SkillsSection = () => {
   return (
     <section
       id="skills"
-      className="scroll-mt-24 relative z-10 w-full py-7 lg:py-10 bg-slate-50/50 border-t border-gray-100 overflow-hidden"
+      className="scroll-mt-24 relative z-10 w-full py-7 lg:py-10 bg-emerald-50/25 border-t border-gray-100"
     >
       {/* Section Header */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
@@ -186,10 +186,10 @@ const SkillsSection = () => {
       </div>
 
       {/* Edge-to-Edge Clean Horizontal Marquee Rows */}
-      <div className="relative w-full">
+      <div className="relative w-full overflow-hidden">
         {/* Left & Right Soft Fade Overlays */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-[#f9fafb] via-[#f9fafb]/80 to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#f9fafb] via-[#f9fafb]/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-[#f6fbf9] via-[#f6fbf9]/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#f6fbf9] via-[#f6fbf9]/80 to-transparent z-10" />
 
         <div className="space-y-1.5 sm:space-y-2">
           {sliderRows.map((row, rIdx) => {

@@ -24,6 +24,7 @@ const moreLinks = [
   { name: 'Education', id: 'education' },
   { name: 'Certifications', id: 'certifications' },
   { name: 'Services', id: 'services' },
+  { name: 'Client Say', id: 'reviews' },
   // { name: 'Blogs', id: 'blogs' },
   { name: 'Statistics', id: 'statistics' },
   { name: 'Contact', id: 'contact' },
@@ -104,14 +105,22 @@ const Footer = () => {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center cursor-pointer"
+              className="inline-flex items-center gap-3 cursor-pointer text-left"
               aria-label="Scroll to top"
             >
               <img
-                src="/logo.png"
+                src="/logo.png?v=3"
                 alt="Vivek Chaurasiya"
-                className="h-12 sm:h-14 w-auto max-w-[230px] object-contain select-none"
+                className="h-12 sm:h-13 w-auto object-contain select-none"
               />
+              <div className="leading-tight">
+                <div className="text-base sm:text-lg font-extrabold tracking-tight text-gray-900">
+                  Vivek <span className="text-emerald-600">Chaurasiya</span>
+                </div>
+                <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-500">
+                  MERN Stack Developer
+                </div>
+              </div>
             </button>
 
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-sm">

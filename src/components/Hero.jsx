@@ -1,5 +1,6 @@
 'use client';
 import React, { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { CalendarCheck, Code2, Download, Mail, Phone, Send, User, X } from 'lucide-react';
@@ -8,6 +9,7 @@ import { GithubIcon, LinkedinIcon } from './common/TechIcons';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa6';
 import { toast } from 'react-toastify';
 import { portfolioApi } from '../lib/api';
+import { SkeletonImage } from './common/SkeletonImage';
 
 const Hero = () => {
   const heroRef = useRef(null);
@@ -80,7 +82,7 @@ const Hero = () => {
     <section
       id="home"
       ref={heroRef}
-      className="scroll-mt-24 relative z-10 w-full bg-gradient-to-b from-white via-white to-emerald-50/35 border-b border-gray-200/90 shadow-[0_12px_32px_-4px_rgba(15,23,42,0.08)]"
+      className="scroll-mt-24 relative z-10 w-full bg-gradient-to-b from-white/30 via-transparent to-emerald-50/35 border-b border-emerald-900/10 shadow-[0_12px_32px_-4px_rgba(15,23,42,0.06)]"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-10 lg:pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -214,9 +216,10 @@ const Hero = () => {
         {/* RIGHT COLUMN: Profile Photo */}
         <div className="hero-image-anim lg:col-span-5 flex justify-center lg:justify-end">
           <div className="max-w-[420px] w-full aspect-[4/4.5] rounded-2xl overflow-hidden bg-white border border-gray-200/90 shadow-[0_14px_34px_rgba(15,23,42,0.10)] hover:border-emerald-300 hover:shadow-[0_18px_42px_rgba(5,150,105,0.14)] transition-all duration-300">
-            <img
-              src="/563533e7-57db-4829-8fb4-cdb11255cb67.png"
+            <SkeletonImage
+              src="/hero-portrait.webp"
               alt="Vivek Chaurasiya - MERN Stack & Flutter Developer"
+              priority
               className="w-full h-full object-cover object-top select-none"
             />
           </div>
@@ -226,15 +229,17 @@ const Hero = () => {
       </div>
 
       {/* Book Demo Modal */}
-      {demoModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/60 backdrop-blur-sm p-4"
-          onClick={() => setDemoModalOpen(false)}
-        >
+      {demoModalOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="w-full max-w-md bg-white rounded-xl border border-gray-200 shadow-xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/65 backdrop-blur-sm p-4"
+            onClick={() => setDemoModalOpen(false)}
           >
+            <div
+              className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-xl border border-gray-200 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="px-6 py-4 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-4">
               <div>
                 <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase tracking-wider">
@@ -335,8 +340,9 @@ const Hero = () => {
               </div>
             </form>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 };

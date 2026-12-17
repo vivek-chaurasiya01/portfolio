@@ -81,4 +81,16 @@ export const portfolioApi = {
       method: 'POST',
       body: JSON.stringify(data),
     }),
+  getReviews: (reviewerType) => {
+    const qs =
+      reviewerType && reviewerType !== 'All'
+        ? `?reviewerType=${encodeURIComponent(reviewerType)}`
+        : '';
+    return request(`/api/reviews${qs}`);
+  },
+  submitReview: (data) =>
+    request('/api/reviews', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
 };

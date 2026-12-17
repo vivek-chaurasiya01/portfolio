@@ -1,10 +1,9 @@
 'use client';
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowRight,
   CalendarCheck,
-  ChevronDown,
-  ChevronUp,
   FolderGit2,
   Mail,
   MessageSquare,
@@ -15,17 +14,16 @@ import {
 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import ScrollReveal from './common/ScrollReveal';
+import { CardSkeletonGrid, SkeletonImage } from './common/SkeletonImage';
 import { portfolioApi, resolveAssetUrl } from '../lib/api';
 
 const categories = ["All", "Website", "Software", "App"];
-const PROJECTS_STEP = 6;
 
 const RecentWorkSection = () => {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeCategory, setActiveCategory] = useState("All");
-  const [visibleCount, setVisibleCount] = useState(PROJECTS_STEP);
   const [selectedProject, setSelectedProject] = useState(null);
   const [demoForm, setDemoForm] = useState({
     name: '',
@@ -78,13 +76,8 @@ const RecentWorkSection = () => {
     ? projects
     : projects.filter((proj) => proj.category === activeCategory);
 
-  const visibleProjects = filteredProjects.slice(0, visibleCount);
-  const hasMore = filteredProjects.length > visibleCount;
-  const remainingCount = Math.max(0, filteredProjects.length - visibleCount);
-
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat);
-    setVisibleCount(PROJECTS_STEP);
   };
 
   const handleDemoChange = (e) => {
@@ -167,11 +160,7 @@ const RecentWorkSection = () => {
 
       {/* Projects Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-80 rounded-none border border-gray-200 bg-white animate-pulse" />
-          ))}
-        </div>
+        <CardSkeletonGrid count={6} rows={3} />
       ) : error ? (
         <div className="rounded-none border border-rose-200 bg-rose-50 p-8 text-center text-sm font-medium text-rose-700">
           {error}
@@ -183,7 +172,7 @@ const RecentWorkSection = () => {
       ) : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleProjects.map((proj, idx) => (
+            {filteredProjects.map((proj, idx) => (
             <ScrollReveal
               key={`${activeCategory}-${proj._id || idx}`}
               direction={idx % 2 === 0 ? 'left' : 'right'}
@@ -196,12 +185,21 @@ const RecentWorkSection = () => {
                 <div>
                   {/* Framed Image Section (matching Services card) */}
                   <div className="p-3.5 pb-0">
-                    <div className="relative aspect-[16/9] w-full rounded-none overflow-hidden bg-slate-100 border border-gray-200/80 shadow-[0_6px_16px_rgba(15,23,42,0.08)]">
+                    <div className="relative aspect-[16/9] w-full rounded-none overflow-hidden bg-white border border-gray-200/80 shadow-[0_6px_16px_rgba(15,23,42,0.08)]">
                       {proj.image ? (
-                        <img
+                        <SkeletonImage
                           src={resolveAssetUrl(proj.image)}
                           alt={proj.title}
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          containerClassName="absolute inset-0 bg-white"
+                          className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-500"
+                          fallback={
+                            <div className="w-full h-full bg-gradient-to-br from-emerald-50 to-slate-100 flex flex-col items-center justify-center gap-2 text-emerald-700">
+                              <FolderGit2 className="w-8 h-8" />
+                              <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 text-center line-clamp-1">
+                                {proj.title}
+                              </span>
+                            </div>
+                          }
                         />
                       ) : (
                         <div className="w-full h-full bg-gradient-to-br from-emerald-50 to-slate-100 flex flex-col items-center justify-center gap-2 text-emerald-700">
@@ -234,11 +232,11 @@ const RecentWorkSection = () => {
                     </div>
 
                     {/* Icon Box + Title */}
-                    <div className="flex items-start gap-2.5 pb-3 mb-3 border-b border-gray-100">
-                      <div className="w-9 h-9 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors mt-0.5">
+                    <div className="flex items-center gap-3 pb-3 mb-3 border-b border-gray-100">
+                      <div className="w-9 h-9 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                         <FolderGit2 className="w-4 h-4" />
                       </div>
-                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-emerald-700 transition-colors leading-snug line-clamp-2">
+                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-emerald-700 transition-colors leading-tight line-clamp-2">
                         {proj.title}
                       </h3>
                     </div>
@@ -264,64 +262,37 @@ const RecentWorkSection = () => {
                   </div>
                 </div>
 
-                {/* Footer Action Bar: Single Book Demo Button */}
+                {/* Footer Action Bar: Book Demo */}
                 <div className="p-6 pt-4 border-t border-gray-100 bg-gray-50/40">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(proj.title)}
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200 hover:border-emerald-600 shadow-xs hover:shadow-md transition-all cursor-pointer"
                   >
-                    <CalendarCheck className="w-4 h-4" />
+                    <CalendarCheck className="w-4 h-4 shrink-0" />
                     <span>Book Demo</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 </div>
               </div>
             </ScrollReveal>
           ))}
           </div>
-
-          {/* Show More / Show Less Controls */}
-          {(hasMore || visibleCount > PROJECTS_STEP) && (
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              {hasMore && (
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((prev) => prev + PROJECTS_STEP)}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-none text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 border border-emerald-600 shadow-sm hover:shadow-md transition-all cursor-pointer"
-                >
-                  <span>
-                    Show More Projects ({Math.min(PROJECTS_STEP, remainingCount)} more of {remainingCount} left)
-                  </span>
-                  <ChevronDown className="w-4 h-4" />
-                </button>
-              )}
-
-              {visibleCount > PROJECTS_STEP && (
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount(PROJECTS_STEP)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200 hover:border-emerald-600 shadow-xs transition-all cursor-pointer"
-                >
-                  <span>Show Less</span>
-                  <ChevronUp className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-          )}
         </>
       )}
 
       {/* Book Demo Modal */}
-      {selectedProject && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/60 backdrop-blur-sm p-4"
-          onClick={() => setSelectedProject(null)}
-        >
+      {selectedProject &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="w-full max-w-md bg-white rounded-xl border border-gray-200 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/65 backdrop-blur-sm p-4"
+            onClick={() => setSelectedProject(null)}
           >
+            <div
+              className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-xl border border-gray-200 shadow-2xl animate-in fade-in zoom-in-95 duration-200"
+              onClick={(e) => e.stopPropagation()}
+            >
             {/* Modal Header */}
             <div className="px-6 py-4 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-4">
               <div>
@@ -434,8 +405,9 @@ const RecentWorkSection = () => {
               </div>
             </form>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 };

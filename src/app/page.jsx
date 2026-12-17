@@ -9,6 +9,7 @@ import EducationSection from '../components/EducationSection';
 import CertificationsSection from '../components/CertificationsSection';
 import ServicesSection from '../components/ServicesSection';
 import StatsSection from '../components/StatsSection';
+import TestimonialsSection from '../components/TestimonialsSection';
 // import BlogSection from '../components/BlogSection';
 import ContactSection from '../components/ContactSection';
 
@@ -57,6 +58,9 @@ export default function HomePage() {
 
       {/* 11. Contact Me Section (Form, Email, Phone, LinkedIn, Location) */}
       <ContactSection />
+
+      {/* 12. Client & Team Say Reviews Section (Full-Width Auto-Scroll from API) */}
+      <TestimonialsSection />
     </div>
   );
 }

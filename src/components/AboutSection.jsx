@@ -2,6 +2,7 @@
 import React from 'react';
 import { Briefcase, MapPin, GraduationCap, Layers, Compass, Target, CheckCircle2 } from 'lucide-react';
 import ScrollReveal from './common/ScrollReveal';
+import { SkeletonImage } from './common/SkeletonImage';
 
 const AboutSection = () => {
   const highlights = [
@@ -61,10 +62,11 @@ const AboutSection = () => {
             
             {/* LEFT COLUMN: Vivek's Clean Portrait Image */}
             <div className="lg:col-span-5 relative min-h-[380px] sm:min-h-[440px] lg:min-h-full bg-gray-100 overflow-hidden group">
-              <img
+              <SkeletonImage
                 src="/vivek-about.jpg"
                 alt="Vivek Chaurasiya - MERN Stack & Flutter Developer"
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 absolute inset-0 select-none"
+                containerClassName="absolute inset-0"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 select-none"
               />
             </div>
 

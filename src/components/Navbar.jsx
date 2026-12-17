@@ -12,6 +12,7 @@ import {
   Code2, 
   GraduationCap, 
   FolderGit2, 
+  MessageSquareQuote,
   Sparkles,
   // BookOpen
 } from 'lucide-react';
@@ -33,6 +34,7 @@ const Navbar = () => {
     { name: 'Projects', id: 'projects', icon: FolderGit2 },
     { name: 'Education', id: 'education', icon: GraduationCap },
     { name: 'Services', id: 'services', icon: Sparkles },
+    { name: 'Reviews', id: 'reviews', icon: MessageSquareQuote },
     // { name: 'Blogs', id: 'blogs', icon: BookOpen },
     { name: 'Contact', id: 'contact', icon: Mail },
   ];
@@ -64,7 +66,7 @@ const Navbar = () => {
   useEffect(() => {
     if (pathname !== '/') return;
 
-    const sections = ['contact', /* 'blogs', */ 'services', 'education', 'projects', 'experience', 'skills', 'about', 'home'];
+    const sections = ['reviews', 'contact', /* 'blogs', */ 'services', 'education', 'projects', 'experience', 'skills', 'about', 'home'];
     const handleScrollSpy = () => {
       setScrolled(window.scrollY > 20);
 
@@ -115,14 +117,22 @@ const Navbar = () => {
         {/* ========================================================================= */}
         <button 
           onClick={(e) => scrollToSection(e, 'home')}
-          className="flex items-center group cursor-pointer py-1 select-none text-left"
+          className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer py-1 select-none text-left"
           aria-label="Vivek Chaurasiya Home"
         >
           <img 
-            src="/logo.png" 
+            src="/logo.png?v=3" 
             alt="Vivek Chaurasiya - MERN Stack Developer" 
-            className="h-14 sm:h-16 md:h-18 lg:h-20 w-auto max-w-[240px] sm:max-w-[280px] md:max-w-[340px] object-contain select-none transition-transform group-hover:scale-105" 
+            className="h-11 sm:h-13 lg:h-14 w-auto object-contain select-none transition-transform group-hover:scale-105" 
           />
+          <div className="leading-tight">
+            <div className="text-base sm:text-lg font-extrabold tracking-tight text-gray-900">
+              Vivek <span className="text-emerald-600">Chaurasiya</span>
+            </div>
+            <div className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-gray-500">
+              MERN Stack Developer
+            </div>
+          </div>
         </button>
 
         {/* ========================================================================= */}
@@ -185,11 +195,21 @@ const Navbar = () => {
           <div className="flex flex-col gap-5">
             
             <div className="p-3.5 bg-emerald-50 border border-emerald-200 flex items-center justify-between rounded-xl shadow-sm">
-              <img 
-                src="/logo.png" 
-                alt="Vivek Chaurasiya" 
-                className="h-12 sm:h-14 w-auto max-w-[220px] object-contain select-none" 
-              />
+              <div className="flex items-center gap-2.5">
+                <img 
+                  src="/logo.png?v=3" 
+                  alt="Vivek Chaurasiya" 
+                  className="h-10 w-auto object-contain select-none" 
+                />
+                <div className="leading-tight">
+                  <div className="text-sm font-extrabold text-gray-900">
+                    Vivek <span className="text-emerald-600">Chaurasiya</span>
+                  </div>
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500">
+                    MERN Stack Developer
+                  </div>
+                </div>
+              </div>
               <span className="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 border border-emerald-300 rounded-md">
                 Available
               </span>
