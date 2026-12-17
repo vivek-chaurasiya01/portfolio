@@ -2,18 +2,31 @@ import './globals.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import BackgroundGlow from '../components/common/BackgroundGlow';
+import PwaSupport from '../components/common/PwaSupport';
 import ToastProvider from '../components/ToastProvider';
+
+export const viewport = {
+  themeColor: '#059669',
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata = {
   title: "Vivek Chaurasiya | MERN Stack Developer",
   description:
     "Official portfolio of Vivek Chaurasiya, MERN Stack Developer.",
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Vivek Dev',
+  },
   keywords: ["Vivek Chaurasiya", "MERN Stack Developer", "React Developer", "Node.js Developer", "Full Stack Engineer", "Portfolio"],
   authors: [{ name: "Vivek Chaurasiya" }],
   icons: {
-    icon: '/icon.png?v=3',
-    shortcut: '/icon.png?v=3',
-    apple: '/icon.png?v=3',
+    icon: '/icon.png?v=4',
+    shortcut: '/icon.png?v=4',
+    apple: '/icon.png?v=4',
   },
   openGraph: {
     title: "Vivek Chaurasiya | MERN Stack Developer",
@@ -43,6 +56,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Footer />
+        <PwaSupport />
         <ToastProvider />
       </body>
     </html>
